@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CYLA MODZ Key Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: radial-gradient(circle at top, #020617, #000);
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+}
+.box {
+  max-width: 380px;
+  margin: auto;
+  background: #020617;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px #22c55e55, 0 0 60px #22c55e22;
+  border: 1px solid #22c55e33;
+}
+h2 { margin-bottom:4px; color:#22c55e; text-shadow:0 0 10px #22c55e; }
+p { margin-top:0; color:#94a3b8; }
+input, select {
+  width:100%;
+  padding:11px;
+  margin-top:12px;
+  border-radius:8px;
+  border:1px solid #22c55e55;
+  background:#020617;
+  color:#22c55e;
+  font-weight:bold;
+  text-align:center;
+  box-sizing:border-box;
+  outline:none;
+}
+input:focus, select:focus {
+  box-shadow:0 0 12px #22c55e88, inset 0 0 10px #22c55e33;
+}
+button {
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  border:none;
+  padding:12px;
+  width:100%;
+  margin-top:15px;
+  color:black;
+  font-weight:bold;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 0 15px #22c55e99;
+  transition:0.15s;
+}
+button:hover { transform:scale(1.03); box-shadow:0 0 25px #22c55eff; }
+.hidden { display:none; }
+a.whatsapp-btn {
+  display:inline-block;
+  margin-top:15px;
+  padding:12px;
+  background:#25d366;
+  color:black;
+  font-weight:bold;
+  border-radius:10px;
+  text-decoration:none;
+  box-shadow:0 0 15px #25d36699;
+  transition:0.15s;
+}
+a.whatsapp-btn:hover { transform:scale(1.03); box-shadow:0 0 25px #25d366ff; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+<h2>⚡ CYLA MODZ</h2>
+<p>Login to continue</p>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- KEY GENERATOR -->
+<div class="box hidden" id="keyBoxUI">
+<h2>⚡ CYLA MODZ</h2>
+<p>Game Key Generator</p>
+
+<select id="game">
+  <option value="">-- Pilih Game --</option>
+  <option value="codm">Call of Duty Mobile</option>
+  <option value="ml">Mobile Legends</option>
+  <option value="ff">Free Fire</option>
+  <option value="pubg">PUBG Mobile</option>
+  <option value="cf">Crossfire</option>
+  <option value="bs">Blood Strike</option>
+  <option value="8bp">8 Ball Pool</option>
+</select>
+
+<button onclick="generateKey()">Generate Key</button>
+
+<input type="text" id="keyBox" readonly placeholder="Key muncul di sini">
+<button onclick="copyKey()">Copy Key</button>
+
+<a href="https://wa.me/6285184914671" target="_blank" class="whatsapp-btn">
+Butuh bantuan? Hubungi admin
+</a>
+
+<button onclick="logout()" style="margin-top:10px;background:#ef4444;">Logout</button>
+</div>
+
+<script>
+// LOGIN
+if(localStorage.getItem("loggedIn")) { showGenerator(); }
+
+function login() {
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+  let users = JSON.parse(localStorage.getItem("users")||"{}");
+  if(users[u] && users[u] === p) {
+    localStorage.setItem("loggedIn", u);
+    showGenerator();
+  } else { alert("Username atau password salah!"); }
+}
+
+function showGenerator() {
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("keyBoxUI").classList.remove("hidden");
+}
+
+function logout() {
+  localStorage.removeItem("loggedIn");
+  location.reload();
+}
+
+// KEY GENERATOR
+const cooldown = 60*60*1000; // 1 jam per game
+function generateKey() {
+  const game = document.getElementById("game").value;
+  if(!game){ alert("Pilih game dulu!"); return; }
+  const lastTime = localStorage.getItem("lastKeyTime_"+game);
+  const now = Date.now();
+  if(lastTime && now-lastTime<cooldown){ alert("Anda sudah mengambil key"); return; }
+  const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let key="CYLA-";
+  for(let i=0;i<10;i++){ key+=chars.charAt(Math.floor(Math.random()*chars.length)); }
+  localStorage.setItem("lastKeyTime_"+game, now);
+  document.getElementById("keyBox").value=key;
+}
+
+function copyKey() {
+  const box=document.getElementById("keyBox");
+  box.select();
+  document.execCommand("copy");
+  alert("Key disalin!");
+}
+</script>
+
+</body>
+</html>
